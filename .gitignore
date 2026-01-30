@@ -1,0 +1,56 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+.env
+.env.*
+.python-version
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs & audit output
+# =========================
+audit_logs/
+*.log
+
+# =========================
+# Vector index & data artifacts
+# =========================
+data/index/
+data/*.faiss
+data/*.pkl
+
+# =========================
+# Temporary / generated
+# =========================
+build/
+dist/
+*.egg-info/
+
+# =========================
+# API keys & secrets
+# =========================
+openai_api_key.txt
