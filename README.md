@@ -9,6 +9,14 @@ This project demonstrates how to build an AI system for **high‑risk domains** 
 > **All safety and authority decisions are deterministic, explainable, and test‑verified.**
 
 ---
+## 🖥 Demo UI (Optional)
+
+Below is a lightweight Streamlit demo UI that interacts with the safety-critical API.
+All safety, policy, and refusal decisions are enforced server-side.
+
+![Demo UI Screenshot](docs/demo-ui.png)
+
+---
 
 ## 🧠 System Overview
 
