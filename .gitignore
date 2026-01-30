@@ -41,6 +41,7 @@ audit_logs/
 # =========================
 data/index/
 data/*.faiss
+data/faiss_index/
 data/*.pkl
 
 # =========================
