@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from retrieval.index import VectorIndex
-from app.rag_pipeline import run
+from app.rag_pipeline import ask
 
 
 
@@ -31,8 +31,8 @@ def search(query: str, k: int = 3):
     ]
 
 @app.post("/ask")
-def ask(question: str, k: int = 3):
-    return run(question, k)
+def ask_question(question: str, k: int = 3):
+    return ask(question, k)
 
 
 

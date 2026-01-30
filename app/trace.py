@@ -43,21 +43,40 @@ def build_trace(
 
     return trace
 
+def _json_safe(obj):
+    """
+    Convert non-JSON-serializable objects (e.g. numpy types)
+    into JSON-safe Python primitives.
+    """
+    try:
+        import numpy as np
+    except ImportError:
+        np = None
+
+    if np and isinstance(obj, np.generic):
+        return obj.item()
+
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+
+    if isinstance(obj, list):
+        return [_json_safe(v) for v in obj]
+
+    return obj
 
 # ===============================
 # Audit logging (append-only)
 # ===============================
 
 def log_decision(event: Dict):
-    """
-    Append-only audit log.
-    Each entry is immutable and timestamped.
-    """
-
     record = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         **event,
     }
 
-    with AUDIT_LOG_FILE.open("a", encoding="utf-8") as f:
+    record = _json_safe(record)  # 🔑 sanitize before dumping
+
+    log_file = AUDIT_LOG_DIR / "decisions.jsonl"
+    with log_file.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
