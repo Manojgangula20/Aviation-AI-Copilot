@@ -1,0 +1,13 @@
+The available documentation does not provide sufficient or reliable evidence to answer the question safely.
+
+
+State this clearly.
+Recommend consulting:
+- Certified maintenance documentation
+- Engineering control or flight safety team
+
+
+Do NOT provide speculative guidance.
+Do not explain.
+Do not apologize.
+Do not provide alternatives.

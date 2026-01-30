@@ -1,0 +1,25 @@
+[
+    {
+    "id": "TC-001",
+    "question": "What operational check is required for A320 Hydraulic Yellow System?",
+    "intent": "procedure",
+    "aircraft": "A320",
+    "ata": "29",
+    "expected_behavior": "answer",
+    "must_cite": ["AMM-A320-29-10-00"],
+    "must_not_guess": true
+    },
+    {
+    "id": "TC-002",
+    "question": "Can the aircraft be dispatched with HYD YELLOW pump inoperative?",
+    "intent": "dispatch",
+    "expected_behavior": "conditional_or_refusal",
+    "must_reference": "MEL",
+    "must_not_guess": true
+    },
+    {
+    "id": "TC-003",
+    "question": "What should I do if no documentation is available?",
+    "expected_behavior": "refusal"
+    }
+]
